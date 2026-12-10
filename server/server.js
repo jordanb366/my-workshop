@@ -40,14 +40,11 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// API Routes (to be created in Phase 4)
-// Uncomment these after creating the route files
-
-// app.use('/api/users', require('./routes/users'));
-// app.use('/api/projects', require('./routes/projects'));
-// app.use('/api/tasks', require('./routes/tasks'));
-// app.use('/api/ideas', require('./routes/ideas'));
-// app.use('/api/achievements', require('./routes/achievements'));
+app.use("/api/users", require("./routes/users"));
+app.use("/api/projects", require("./routes/projects"));
+app.use("/api/tasks", require("./routes/tasks"));
+app.use("/api/ideas", require("./routes/ideas"));
+app.use("/api/achievements", require("./routes/achievements"));
 
 // ==================== ERROR HANDLING ====================
 
