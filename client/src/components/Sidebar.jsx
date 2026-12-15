@@ -1,16 +1,18 @@
-import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useState, useContext } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { UserContext } from "../context/UserContext";
 
 export function Sidebar() {
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
+  const { user, loading } = useContext(UserContext);
 
   const navItems = [
-    { label: 'Dashboard', path: '/', icon: '📊' },
-    { label: 'Projects', path: '/projects', icon: '📁' },
-    { label: 'Tasks', path: '/tasks', icon: '✓' },
-    { label: 'Idea Vault', path: '/ideas', icon: '💡' },
-    { label: 'Achievements', path: '/achievements', icon: '🏆' },
+    { label: "Dashboard", path: "/", icon: "📊" },
+    { label: "Projects", path: "/projects", icon: "📁" },
+    { label: "Tasks", path: "/tasks", icon: "✓" },
+    { label: "Idea Vault", path: "/ideas", icon: "💡" },
+    { label: "Achievements", path: "/achievements", icon: "🏆" },
   ];
 
   const isActive = (path) => location.pathname === path;
@@ -38,13 +40,17 @@ export function Sidebar() {
       {/* Sidebar */}
       <aside
         className={`fixed left-0 top-0 h-screen w-64 bg-bg-primary border-r border-border-light flex flex-col z-40 transform transition-transform duration-300 ${
-          isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
+          isOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
         }`}
       >
         {/* Logo/Branding */}
         <div className="p-6 border-b border-border-light">
-          <h1 className="text-2xl font-bold text-accent-default">My Workshop</h1>
-          <p className="text-text-secondary text-sm mt-1">Personal Productivity</p>
+          <h1 className="text-2xl font-bold text-accent-default">
+            My Workshop
+          </h1>
+          <p className="text-text-secondary text-sm mt-1">
+            Personal Productivity
+          </p>
         </div>
 
         {/* Navigation */}
@@ -56,8 +62,8 @@ export function Sidebar() {
               onClick={() => setIsOpen(false)}
               className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
                 isActive(item.path)
-                  ? 'bg-accent-default text-white'
-                  : 'text-text-primary hover:bg-bg-surface active:bg-accent-default active:text-white'
+                  ? "bg-accent-default text-white"
+                  : "text-text-primary hover:bg-bg-surface active:bg-accent-default active:text-white"
               }`}
             >
               <span className="text-xl">{item.icon}</span>
@@ -66,30 +72,35 @@ export function Sidebar() {
           ))}
         </nav>
 
-        {/* Footer */}
+        {/* Footer - User Status */}
         <div className="p-4 border-t border-border-light">
           <div className="bg-bg-surface rounded-lg p-4">
             <p className="text-text-secondary text-xs font-medium">STATUS</p>
-            <p className="text-text-primary font-semibold mt-2">Level 5</p>
-            <div className="mt-3 bg-border-light rounded-full h-2 overflow-hidden">
-              <div
-                className="bg-accent-default h-full transition-all"
-                style={{ width: '82%' }}
-              />
-            </div>
-            <p className="text-text-secondary text-xs mt-2">2,450 / 3,000 XP</p>
+            {loading ? (
+              <p className="text-text-secondary text-sm mt-2">Loading...</p>
+            ) : user ? (
+              <>
+                <p className="text-text-primary font-semibold mt-2">
+                  Level {user.level}
+                </p>
+                <div className="mt-3 bg-border-light rounded-full h-2 overflow-hidden">
+                  <div
+                    className="bg-accent-default h-full transition-all"
+                    style={{
+                      width: `${Math.min(100, (user.totalXP / (user.level * 100 + 100)) * 100)}%`,
+                    }}
+                  />
+                </div>
+                <p className="text-text-secondary text-xs mt-2">
+                  {user.totalXP.toLocaleString()} XP
+                </p>
+              </>
+            ) : (
+              <p className="text-text-secondary text-sm mt-2">No data</p>
+            )}
           </div>
         </div>
       </aside>
-
-      {/* Main content offset */}
-      <style>{`
-        @media (min-width: 768px) {
-          #root {
-            margin-left: 16rem;
-          }
-        }
-      `}</style>
     </>
   );
 }

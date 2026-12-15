@@ -3,16 +3,13 @@ import { userService } from "../services/userService";
 
 export const UserContext = createContext();
 
-export const UserProvider = ({ children }) => {
+export const UserProvider = ({ children, userId }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // For now, hardcode a user ID - you'll change this to login later
-  const userId = "YOUR_USER_ID"; // We'll set this after creating first user
-
   useEffect(() => {
-    if (userId) {
+    if (userId && userId !== "YOUR_USER_ID") {
       fetchUser();
     }
   }, [userId]);

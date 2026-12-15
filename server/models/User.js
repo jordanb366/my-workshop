@@ -15,10 +15,14 @@ const UserSchema = new mongoose.Schema(
       unique: true,
       sparse: true,
       lowercase: true,
-      match: [
-        /^([\da-z\.-]+)@([\da-z\.-]+)\.([a-z\.]{2,6})$/,
-        "Please provide a valid email",
-      ],
+      validate: {
+        validator: function (v) {
+          if (!v) return true; // Email is optional
+          // Simple email validation - allows more formats
+          return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+        },
+        message: "Please provide a valid email format",
+      },
     },
     level: {
       type: Number,
